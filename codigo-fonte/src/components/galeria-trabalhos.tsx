@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { Seta } from "@/components/seta";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
-type Foto = { imagem: string; legenda: string; tipo: string };
+type Foto = { imagem: string; legenda: string; tipo: string; video?: string };
 
 const WHATSAPP = "351928253232";
 
@@ -86,12 +86,32 @@ export function GaleriaTrabalhos({ fotos }: { fotos: Foto[] }) {
             style={{ animationDelay: `${i * 50}ms` }}
             aria-label={`Ver em grande: ${f.legenda}`}
           >
-            <img
-              src={f.imagem}
-              alt={f.legenda}
-              loading="lazy"
-              className="block w-full h-auto transition-transform duration-700 ease-out group-hover:scale-[1.05]"
-            />
+            {f.video ? (
+              <video
+                src={f.video}
+                poster={f.imagem}
+                muted
+                loop
+                autoPlay
+                playsInline
+                preload="metadata"
+                aria-label={f.legenda}
+                className="block w-full h-auto transition-transform duration-700 ease-out group-hover:scale-[1.05]"
+              />
+            ) : (
+              <img
+                src={f.imagem}
+                alt={f.legenda}
+                loading="lazy"
+                className="block w-full h-auto transition-transform duration-700 ease-out group-hover:scale-[1.05]"
+              />
+            )}
+            {f.video && (
+              <span className="absolute left-2.5 top-2.5 flex items-center gap-1.5 rounded-full bg-black/60 px-2.5 py-1 text-[9px] font-semibold uppercase tracking-widest text-white">
+                <svg viewBox="0 0 24 24" fill="currentColor" className="size-3" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
+                Vídeo
+              </span>
+            )}
             <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent opacity-100 transition-opacity duration-300 sm:opacity-0 sm:group-hover:opacity-100" />
             <div className="absolute inset-x-0 bottom-0 p-3 sm:p-4 text-white sm:translate-y-2 sm:opacity-0 transition-all duration-300 sm:group-hover:translate-y-0 sm:group-hover:opacity-100">
               <span className="text-[9px] uppercase tracking-[0.25em] text-accent font-semibold">{f.tipo}</span>
@@ -164,13 +184,28 @@ export function GaleriaTrabalhos({ fotos }: { fotos: Foto[] }) {
           </div>
 
           <div className="relative flex flex-1 items-center justify-center px-4 sm:px-20 min-h-0">
-            <img
-              key={atual.imagem}
-              src={atual.imagem}
-              alt={atual.legenda}
-              onClick={(e) => e.stopPropagation()}
-              className="max-h-full max-w-full rounded-sm object-contain shadow-2xl animate-[aparecer_0.3s_ease-out_both]"
-            />
+            {atual.video ? (
+              <video
+                key={atual.video}
+                src={atual.video}
+                poster={atual.imagem}
+                controls
+                autoPlay
+                muted
+                loop
+                playsInline
+                onClick={(e) => e.stopPropagation()}
+                className="max-h-full max-w-full rounded-sm object-contain shadow-2xl animate-[aparecer_0.3s_ease-out_both]"
+              />
+            ) : (
+              <img
+                key={atual.imagem}
+                src={atual.imagem}
+                alt={atual.legenda}
+                onClick={(e) => e.stopPropagation()}
+                className="max-h-full max-w-full rounded-sm object-contain shadow-2xl animate-[aparecer_0.3s_ease-out_both]"
+              />
+            )}
             {visiveis.length > 1 && (
               <>
                 <button

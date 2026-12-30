@@ -16,7 +16,8 @@ export type Destaque = {
   /** Texto quando ainda não há modelos/trabalhos. */
   vazio: string;
   /** Fotos de trabalhos (galeria). Quando existe, a página mostra a galeria em vez dos modelos. */
-  fotos?: { imagem: string; legenda: string; tipo: string }[];
+  /** `video` (opcional): vídeo curto em mp4; `imagem` serve de capa. */
+  fotos?: { imagem: string; legenda: string; tipo: string; video?: string }[];
   /** Secções opcionais: quando existem, a página mostra os modelos agrupados com um título por secção. */
   grupos?: { titulo: string; descricao?: string; modelos: string[] }[];
 };
@@ -86,6 +87,16 @@ export const destaques: Destaque[] = [
     modelos: [],
     vazio: "Estamos a reunir fotografias dos nossos trabalhos. Volte em breve.",
     fotos: [
+      { imagem: "./trabalhos/caneca-casal-musica.webp", video: "./trabalhos/caneca-casal-musica.mp4", legenda: "Caneca de casal: a vossa fotografia e a vossa música", tipo: "Canecas" },
+      { imagem: "./trabalhos/sweats-natal-casal.webp", legenda: "Sweats de Natal para casal", tipo: "Sweats" },
+      { imagem: "./trabalhos/bola-natal-familia.webp", legenda: "Bola de Natal em madeira com o retrato da família", tipo: "Madeira" },
+      { imagem: "./trabalhos/mala-kit-sobrevivencia.webp", legenda: "Mala térmica «Kit de sobrevivência para turnos sem fim»", tipo: "Malas" },
+      { imagem: "./trabalhos/tshirts-avos-babados.webp", legenda: "T-shirts «Avó babada», «Avô babado» e «Tia babada»", tipo: "T-shirts" },
+      { imagem: "./trabalhos/caneca-ilustracao-banda.webp", video: "./trabalhos/caneca-ilustracao-banda.mp4", legenda: "Caneca com ilustração a toda a volta", tipo: "Canecas" },
+      { imagem: "./trabalhos/bolas-natal-nomes.webp", legenda: "Bolas de Natal em madeira com nomes e desenhos", tipo: "Madeira" },
+      { imagem: "./trabalhos/sweats-criancas-emocoes.webp", legenda: "Sweats de criança «It's okay to feel all the feels»", tipo: "Sweats" },
+      { imagem: "./trabalhos/torre-madeira-desafios.webp", legenda: "Torre de madeira com desafios para crianças", tipo: "Madeira" },
+      { imagem: "./trabalhos/hoodie-cool-christmas.webp", legenda: "Hoodie de criança «Cool Christmas»", tipo: "Sweats" },
       { imagem: "./trabalhos/canecas-natal-nomes.webp", legenda: "Canecas de Natal com nomes", tipo: "Canecas" },
       { imagem: "./trabalhos/sweat-natal.webp", legenda: "Sweat com capuz de Natal", tipo: "Sweats" },
       { imagem: "./trabalhos/mala-vk-clinic.webp", legenda: "Mala acolchoada com logótipo — VK Clinic", tipo: "Malas" },
